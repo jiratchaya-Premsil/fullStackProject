@@ -31,11 +31,11 @@ const [random, setRandom] = useState(0);
   };
 
     return (
-        <div className="character-card" >
+        <div className="flex flex-col gap-2 items-center justify-center"  >
             <h2 className='font-bold'>{name}</h2>
 
             <p className> random recipy:</p>
-            <p className= "px-4 py-2 text-white"
+            <p className= "px-3 py-1 text-white w-fit rounded-sm"
              style = {{backgroundColor: tablerandom[random].color}}>
              {tablerandom[random].category}
              </p>

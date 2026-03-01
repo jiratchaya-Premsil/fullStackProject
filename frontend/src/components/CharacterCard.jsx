@@ -1,0 +1,42 @@
+import React from 'react';
+import { useState } from 'react';
+const CharacterCard = ({ name }) => {
+    const tablerandom = [
+  { color: "#eb6ade", category: "sweets" },
+  { color: "#60b8eb", category: "snacks" },
+  { color: "#f0bc9e", category: "oatmeals" },
+  { color: "#a29bfe", category: "smoothies" },
+  { color: "#55efc4", category: "salads" },
+  {color:"#ffeaa7", category:"pancakes"},
+  {color:"#fab1a0", category:"soups"},
+  {color:"#81ecec", category:"sandwiches"},
+  {color:"#fd79a8", category:"desserts"},
+  {color:"#74b9ff", category:"drinks"},
+  {color:"#e17055", category:"pastas"},
+  {color:"#00cec9", category:"rice bowls"},
+  {color:"#dfe6e9", category:"breakfasts"},
+  {color:"#636e72", category:"grills"},
+  {color:"#b2bec3", category:"healthy meals"},
+  {color:"#ff7675", category:"bbq"},
+  {color:"#fdcb6e", category:"brunch"},
+  {color:"#00b894", category:"vegan dishes"},
+  {color:"#6c5ce7", category:"baked goods"},
+  {color:"#0984e3", category:"seafood"}
+];
+const [random, setRandom] = useState(0);
+
+  const randomfunc = () => {
+    const randomIndex = Math.floor(Math.random() * tablerandom.length);
+    setRandom(randomIndex);
+  };
+
+    return (
+        <div className="character-card">
+            <h2>{name}</h2>
+            <p>random recipy:  {tablerandom[random].category}</p>
+            <button onClick={randomfunc}> random pick</button>
+        </div>
+    );
+};
+
+export default CharacterCard;

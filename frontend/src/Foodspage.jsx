@@ -58,7 +58,13 @@ const fetchFoods = async () => {
       {!loading && filteredFoods.length === 0 && (
         <p>No results found for "{searchTerm}"</p>
       )}
-             
+             <div className="columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
+        {!loading &&
+          filteredFoods.length > 0 &&
+          filteredFoods.map((item) => (
+            <RecipyThumbnail key={item.id} data={item} />
+          ))}
+      </div>
         </div>
 
     );
